@@ -2,15 +2,15 @@
 
 Наш підтверджений оригінальний авторський внесок — під ВОЛЬНІСТЮ; чужий код, upstream, форки, vendor, submodule, бібліотеки, дані, моделі, книги та медіа залишаються під їхніми власними ліцензіями і notices. Наявність компонента в репозиторії не переліцензовує його.
 
-**Єдина міжрепозиторна політика та повні правила застосування:** [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md).
+**Єдина міжрепозиторна політика та повні правила застосування:** [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
 
-Прочитай [єдину політику ВОЛЬНОСТІ](https://github.com/juv4uk/pravda/blob/master/VOLNOST-POLICY.md) та [реєстр походження](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md).
+Прочитай [єдину політику ВОЛЬНОСТІ](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md) та [реєстр походження](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md).
 
 **Переваги за задумом:** вільне користування, вивчення, зміна й творення нового; взаємність волі; симетрія автора й користувача; відмова від влади над наступником; прагнення залишати більше можливостей і менше залежності; простота людського прочитання. Не видавай цінності за юридичні гарантії.
 
 **Межі:** не називай ВОЛЬНІСТЬ MIT/GPL/Apache, copyleft, public domain, OSI-approved або стандартним SPDX ID (`LicenseRef-Volnist` — лише власний LicenseRef). Не домислюй патентний grant, гарантії, відповідальність, termination, sublicensing, source publication, share-alike чи галузеві обмеження. Архівні VEPL/HFL-умови не є чинними.
 
-Не змінюй кореневий LICENSE/VOLNOST.md без прямого рішення власника. Перед копіюванням перевір author, origin, точний upstream commit, LICENSE/NOTICE і scope; збережи чужі notices та історію. Невідоме = `BLOCKED / ASK-OWNER`.
+Не змінюй кореневий LICENSE/VOLNOST.md без прямого рішення власника. Перед копіюванням перевір author, origin, точний upstream commit, LICENSE/NOTICE і scope; збережи чужі notices та історію. Невідоме = `NOT_VERIFIED / BLOCKED / ASK-OWNER`. Зовнішні контриб'ютори й AI/service-generated матеріали не стають нашими автоматично: перевір умови внеску/сервісу та право на ліцензування.
 
 
 
