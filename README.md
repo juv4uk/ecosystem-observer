@@ -1,3 +1,22 @@
+<!-- vyshnia-logo -->
+<div align="center"><pre>
+           ,-.
+          /  ,'
+         /  /
+     .--'.-'
+    /  .  \
+   |  ' .  |
+    \     /
+     `---'
+ .-~~~~~~~~~~~~~~~~~-.
+( ~  ~  ~  ~  ~  ~  ~ )
+ `-.__.-~~-.__.-~~-.__.-'
+  | *  .  *  .  *  .  * |
+  |=====================|
+  | .  *  .  *  .  *  . |
+  |_____________________|
+</pre></div>
+
 # Ecosystem Observer
 
 **Read-only** observer for the WSM ecosystem: headless Rust core + optional Tauri desktop shell.
