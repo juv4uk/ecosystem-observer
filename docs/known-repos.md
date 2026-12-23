@@ -40,7 +40,7 @@ Compatibility = `(language-contract, ISA-contract)` + tested SHAs.
 
 | Repo | Role / Роль |
 |------|------|
-| **pravda** | Ukrainian legal tradition; cradle of **ВОЛЬНІСТЬ** / PACTA. · Колиска ліцензії. |
+| **pravda** | Ukrainian legal tradition; cradle of **ВОЛЬНОСТІ** / PACTA. · Колиска ліцензії. |
 | **shiva-sutras** / **my-lisp-panini** | Pāṇini / Sanskrit formal research. |
 | **mccarthy-eval** | McCarthy 1960 eval/apply in x86_64 asm. |
 | **ecosystem-observer** | This repo — read-only observation only. · Лише спостереження. |

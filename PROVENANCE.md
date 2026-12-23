@@ -35,7 +35,7 @@ tauricode/crates/ecosystem-observer/
    `detect_language_contract_drift` і `discover_ecosystem` мають нуль збігів
    у `upstream/dev`.
 5. Root OpenCode `LICENSE` у Tauricode був збережений незмінним; observer як
-   owner-authored work поширюється під canonical [ВОЛЬНІСТЮ](LICENSE), з
+   owner-authored work поширюється під canonical [ВОЛЬНОСТЯМИ](LICENSE), з
    окремим notice для реально похідного фрагмента.
 6. Offline `cargo metadata` зафіксував upstream license expressions для locked
    Rust dependencies; точний перелік містить `THIRD-PARTY-NOTICES.md`.
