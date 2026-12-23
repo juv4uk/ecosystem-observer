@@ -177,7 +177,7 @@ typedef uintptr_t Value;
 
 ## Публічне джерело ліцензійної політики
 
-Повні нормативні правила, переваги та правові межі «ВОЛЬНОСТЕЙ»: [Політика ліцензування «ВОЛЬНОСТІ»](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md). Авторські матеріали власника — під ВОЛЬНОСТЯМИ; сторонні матеріали зберігають власні ліцензії, copyright, attribution та NOTICE. Невідоме походження — BLOCK / ASK-OWNER.
+Повні нормативні правила, переваги та правові межі ВОЛЬНОСТЕЙ: [Політика ВОЛЬНОСТЕЙ](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md). Авторські матеріали власника — під ВОЛЬНОСТЯМИ; сторонні матеріали зберігають власні ліцензії, copyright, attribution та NOTICE. Невідоме походження — BLOCK / ASK-OWNER.
 
 
 <!-- OWNER-DEFAULT-BRANCH-FIRST:BEGIN -->
