@@ -19,6 +19,8 @@
 
 # Ecosystem Observer
 
+**Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
+
 **Read-only** observer for the WSM ecosystem: headless Rust core + optional Tauri desktop shell.
 
 ```text
@@ -98,6 +100,10 @@ Collects Git state, local processes, identity, and contract facts while preservi
 
 
 ## Ліцензія та походження
+
+**Авторство.** Авторська робота в цьому репозиторії є виключно роботою AHAPXICT. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
+
+**Authorship.** The authored work in this repository is solely the work of AHAPXICT. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
 Оригінальний авторський внесок цього репозиторію, на який автор має права, — під **ВОЛЬНОСТЯМИ** ([LICENSE](LICENSE)). Сторонні роботи, upstream-код, форки, vendor, submodule, бібліотеки, залежності, дані, моделі, ваги та медіа залишаються під власними ліцензіями, attribution і NOTICE. Кореневий LICENSE не перелицензовує автоматично все дерево.
 
