@@ -12,7 +12,7 @@
 
 **Межі:** не називай ВОЛЬНОСТІ MIT/GPL/Apache, copyleft, public domain, OSI-approved або стандартним SPDX ID (`LicenseRef-VOLNOSTI` — лише власний LicenseRef). Не домислюй патентний grant, гарантії, відповідальність, termination, sublicensing, source publication, share-alike чи галузеві обмеження. Архівні VEPL/HFL-умови не є чинними.
 
-Не змінюй кореневий LICENSE без прямого рішення власника. Перед копіюванням перевір author, origin, точний upstream commit, LICENSE/NOTICE і scope; збережи чужі notices та історію. Невідоме = `NOT_VERIFIED / BLOCKED / ASK-OWNER`. Зовнішні контриб'ютори й AI/service-generated матеріали не стають нашими автоматично: перевір умови внеску/сервісу та право на ліцензування.
+Не змінюй кореневий LICENSE без прямого рішення власника. Перед копіюванням перевір author, origin, точний upstream commit, LICENSE/NOTICE і scope; збережи чужі notices та історію. Невідоме = `BLOCKED / ASK-OWNER`. Зовнішні контриб'ютори й AI/service-generated матеріали не стають нашими автоматично: перевір умови внеску/сервісу та право на ліцензування.
 
 
 
