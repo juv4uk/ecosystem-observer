@@ -29,6 +29,7 @@ pub enum Expr {
 #[derive(Debug, Clone, PartialEq)]
 pub enum ParseError {
     UnexpectedEof,
+    UnterminatedString,
     UnexpectedToken(String),
 }
 
@@ -87,7 +88,7 @@ impl Expr {
 }
 
 pub fn parse(input: &str) -> Result<Vec<Expr>, ParseError> {
-    let tokens = tokenize(input);
+    let tokens = tokenize(input)?;
     let mut it = tokens.into_iter().peekable();
     let mut exprs = Vec::new();
     while it.peek().is_some() {
@@ -96,7 +97,7 @@ pub fn parse(input: &str) -> Result<Vec<Expr>, ParseError> {
     Ok(exprs)
 }
 
-fn tokenize(input: &str) -> Vec<String> {
+fn tokenize(input: &str) -> Result<Vec<String>, ParseError> {
     let mut tokens = Vec::new();
     let mut current = String::new();
     let mut in_string = false;
@@ -109,41 +110,60 @@ fn tokenize(input: &str) -> Vec<String> {
             }
             continue;
         }
+
         if in_string {
             current.push(c);
             if c == '"' {
-                tokens.push(current.clone());
-                current.clear();
+                tokens.push(std::mem::take(&mut current));
                 in_string = false;
             }
             continue;
         }
+
         match c {
-            ';' => in_comment = true,
+            ';' => {
+                // A line comment is a token boundary, just like whitespace.
+                // Flush the atom before skipping the comment.
+                if !current.is_empty() {
+                    tokens.push(std::mem::take(&mut current));
+                }
+                in_comment = true;
+            }
             '(' | ')' => {
                 if !current.is_empty() {
-                    tokens.push(current.clone());
-                    current.clear();
+                    tokens.push(std::mem::take(&mut current));
                 }
                 tokens.push(c.to_string());
             }
             '"' => {
-                in_string = true;
+                // A quote may begin a string only between tokens. Otherwise
+                // malformed input such as name followed by a quote becomes
+                // a single symbol instead of a lexical error.
+                if !current.is_empty() {
+                    return Err(ParseError::UnexpectedToken(format!(
+                        "quote inside atom: {current}"
+                    )));
+                }
                 current.push(c);
+                in_string = true;
             }
             c if c.is_whitespace() => {
                 if !current.is_empty() {
-                    tokens.push(current.clone());
-                    current.clear();
+                    tokens.push(std::mem::take(&mut current));
                 }
             }
             _ => current.push(c),
         }
     }
+
+    if in_string {
+        return Err(ParseError::UnterminatedString);
+    }
     if !current.is_empty() {
         tokens.push(current);
     }
-    tokens
+
+    Ok(tokens)
 }
 
 fn parse_expr(
@@ -190,6 +210,38 @@ fn parse_list(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn comments_terminate_the_atom_before_them() {
+        let exprs = parse("(first; comment\nsecond)").unwrap();
+        assert_eq!(
+            exprs,
+            vec![Expr::List(vec![
+                Expr::Symbol("first".to_string()),
+                Expr::Symbol("second".to_string()),
+            ])]
+        );
+    }
+
+    #[test]
+    fn unterminated_string_is_a_parse_error() {
+        assert_eq!(
+            parse(r#""unfinished"#),
+            Err(ParseError::UnterminatedString)
+        );
+        assert_eq!(
+            parse(r#"(name "unfinished)"#),
+            Err(ParseError::UnterminatedString)
+        );
+    }
+
+    #[test]
+    fn quote_cannot_be_attached_to_an_unquoted_atom() {
+        assert!(matches!(
+            parse(r#"prefix"value""#),
+            Err(ParseError::UnexpectedToken(_))
+        ));
+    }
 
     #[test]
     fn parses_symbol_string_integer() {
