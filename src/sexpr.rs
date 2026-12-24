@@ -225,10 +225,7 @@ mod tests {
 
     #[test]
     fn unterminated_string_is_a_parse_error() {
-        assert_eq!(
-            parse(r#""unfinished"#),
-            Err(ParseError::UnterminatedString)
-        );
+        assert_eq!(parse(r#""unfinished"#), Err(ParseError::UnterminatedString));
         assert_eq!(
             parse(r#"(name "unfinished)"#),
             Err(ParseError::UnterminatedString)
