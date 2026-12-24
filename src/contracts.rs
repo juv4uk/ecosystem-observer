@@ -17,6 +17,16 @@ pub enum ContractError {
     WrongShape(&'static str),
 }
 
+fn require_single_root(expressions: &[Expr]) -> Result<&Expr, ContractError> {
+    match expressions {
+        [] => Err(ContractError::MissingField("<root>")),
+        [root] => Ok(root),
+        _ => Err(ContractError::WrongShape(
+            "expected exactly one top-level S-expression",
+        )),
+    }
+}
+
 impl From<ParseError> for ContractError {
     fn from(e: ParseError) -> Self {
         ContractError::Parse(e)
@@ -79,7 +89,7 @@ impl std::fmt::Display for WsmTargetContractVersion {
 
 pub fn parse_language_contract_version(content: &str) -> Result<ContractVersion, ContractError> {
     let exprs = parse(content)?;
-    let root = exprs.first().ok_or(ContractError::MissingField("<root>"))?;
+    let root = require_single_root(&exprs)?;
     let items = root
         .as_list()
         .ok_or(ContractError::WrongShape("<root> is not a list"))?;
@@ -97,7 +107,7 @@ pub fn parse_claimed_language_contract_version(
     repo_name: &str,
 ) -> Result<ContractVersion, ContractError> {
     let exprs = parse(ecosystem_status_content)?;
-    let root = exprs.first().ok_or(ContractError::MissingField("<root>"))?;
+    let root = require_single_root(&exprs)?;
     let root_items = root
         .as_list()
         .ok_or(ContractError::WrongShape("<root> is not a list"))?;
@@ -135,7 +145,7 @@ pub fn parse_wsm_target_contract_version(
     content: &str,
 ) -> Result<WsmTargetContractVersion, ContractError> {
     let exprs = parse(content)?;
-    let root = exprs.first().ok_or(ContractError::MissingField("<root>"))?;
+    let root = require_single_root(&exprs)?;
     let items = root
         .as_list()
         .ok_or(ContractError::WrongShape("<root> is not a list"))?;
@@ -279,6 +289,34 @@ mod tests {
         assert_eq!(v.version, 4);
         assert_eq!(v.schema.as_deref(), Some("wsm-os-target-v1"));
         assert_eq!(v.architecture.as_deref(), Some("x86_64"));
+    }
+
+
+    #[test]
+    fn contract_version_parsers_reject_multiple_top_level_forms() {
+        const MULTIPLE_ROOTS: &str = "expected exactly one top-level S-expression";
+
+        let language_contract = "((major . 6) (minor . 0))";
+        let two_language_contracts = format!("{language_contract}\n{language_contract}");
+        assert_eq!(
+            parse_language_contract_version(&two_language_contracts),
+            Err(ContractError::WrongShape(MULTIPLE_ROOTS)),
+        );
+
+        let ecosystem_status =
+            "((repositories . ((my-lisp . ((language-contract . (6 0)))))))";
+        let two_ecosystem_statuses = format!("{ecosystem_status}\n{ecosystem_status}");
+        assert_eq!(
+            parse_claimed_language_contract_version(&two_ecosystem_statuses, "my-lisp"),
+            Err(ContractError::WrongShape(MULTIPLE_ROOTS)),
+        );
+
+        let target_contract = "((version . 4))";
+        let two_target_contracts = format!("{target_contract}\n{target_contract}");
+        assert_eq!(
+            parse_wsm_target_contract_version(&two_target_contracts),
+            Err(ContractError::WrongShape(MULTIPLE_ROOTS)),
+        );
     }
 
     #[test]
