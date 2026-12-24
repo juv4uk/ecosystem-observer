@@ -29,6 +29,7 @@ pub enum Expr {
 #[derive(Debug, Clone, PartialEq)]
 pub enum ParseError {
     UnexpectedEof,
+    NestingTooDeep,
     UnterminatedString,
     UnexpectedToken(String),
 }
@@ -87,12 +88,14 @@ impl Expr {
     }
 }
 
+const MAX_NESTING_DEPTH: usize = 256;
+
 pub fn parse(input: &str) -> Result<Vec<Expr>, ParseError> {
     let tokens = tokenize(input)?;
     let mut it = tokens.into_iter().peekable();
     let mut exprs = Vec::new();
     while it.peek().is_some() {
-        exprs.push(parse_expr(&mut it)?);
+        exprs.push(parse_expr(&mut it, 0)?);
     }
     Ok(exprs)
 }
@@ -168,10 +171,17 @@ fn tokenize(input: &str) -> Result<Vec<String>, ParseError> {
 
 fn parse_expr(
     tokens: &mut std::iter::Peekable<std::vec::IntoIter<String>>,
+    depth: usize,
 ) -> Result<Expr, ParseError> {
     let token = tokens.next().ok_or(ParseError::UnexpectedEof)?;
     match token.as_str() {
-        "(" => parse_list(tokens),
+        "(" => {
+            let nested_depth = depth + 1;
+            if nested_depth > MAX_NESTING_DEPTH {
+                return Err(ParseError::NestingTooDeep);
+            }
+            parse_list(tokens, nested_depth)
+        },
         ")" => Err(ParseError::UnexpectedToken(")".to_string())),
         _ => {
             if token.starts_with('"') && token.ends_with('"') && token.len() >= 2 {
@@ -187,6 +197,7 @@ fn parse_expr(
 
 fn parse_list(
     tokens: &mut std::iter::Peekable<std::vec::IntoIter<String>>,
+    depth: usize,
 ) -> Result<Expr, ParseError> {
     let mut list = Vec::new();
     while let Some(peeked) = tokens.peek() {
@@ -195,14 +206,14 @@ fn parse_list(
             return Ok(Expr::List(list));
         } else if peeked == "." {
             tokens.next();
-            let dotted = parse_expr(tokens)?;
+            let dotted = parse_expr(tokens, depth)?;
             let closing = tokens.next().ok_or(ParseError::UnexpectedEof)?;
             if closing != ")" {
                 return Err(ParseError::UnexpectedToken(closing));
             }
             return Ok(Expr::DottedList(list, Box::new(dotted)));
         }
-        list.push(parse_expr(tokens)?);
+        list.push(parse_expr(tokens, depth)?);
     }
     Err(ParseError::UnexpectedEof)
 }
@@ -300,6 +311,24 @@ mod tests {
         let role = root.assoc("role").unwrap();
         assert_eq!(role[0].as_symbol(), Some("observer-ide"));
         assert!(root.assoc("does-not-exist").is_none());
+    }
+
+
+    #[test]
+    fn nesting_limit_is_enforced_without_rejecting_the_boundary() {
+        let within_limit = format!(
+            "{}0{}",
+            "(".repeat(MAX_NESTING_DEPTH),
+            ")".repeat(MAX_NESTING_DEPTH)
+        );
+        assert!(parse(&within_limit).is_ok());
+
+        let beyond_limit = format!(
+            "{}0{}",
+            "(".repeat(MAX_NESTING_DEPTH + 1),
+            ")".repeat(MAX_NESTING_DEPTH + 1)
+        );
+        assert_eq!(parse(&beyond_limit), Err(ParseError::NestingTooDeep));
     }
 
     #[test]
