@@ -302,8 +302,7 @@ mod tests {
             Err(ContractError::WrongShape(MULTIPLE_ROOTS)),
         );
 
-        let ecosystem_status =
-            "((repositories . ((my-lisp . ((language-contract . (6 0)))))))";
+        let ecosystem_status = "((repositories . ((my-lisp . ((language-contract . (6 0)))))))";
         let two_ecosystem_statuses = format!("{ecosystem_status}\n{ecosystem_status}");
         assert_eq!(
             parse_claimed_language_contract_version(&two_ecosystem_statuses, "my-lisp"),
