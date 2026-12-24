@@ -313,7 +313,6 @@ mod tests {
         assert!(root.assoc("does-not-exist").is_none());
     }
 
-
     #[test]
     fn nesting_limit_is_enforced_without_rejecting_the_boundary() {
         let within_limit = format!(
