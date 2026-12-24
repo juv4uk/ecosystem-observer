@@ -291,7 +291,6 @@ mod tests {
         assert_eq!(v.architecture.as_deref(), Some("x86_64"));
     }
 
-
     #[test]
     fn contract_version_parsers_reject_multiple_top_level_forms() {
         const MULTIPLE_ROOTS: &str = "expected exactly one top-level S-expression";
