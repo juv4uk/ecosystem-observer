@@ -181,7 +181,7 @@ fn parse_expr(
                 return Err(ParseError::NestingTooDeep);
             }
             parse_list(tokens, nested_depth)
-        },
+        }
         ")" => Err(ParseError::UnexpectedToken(")".to_string())),
         _ => {
             if token.starts_with('"') && token.ends_with('"') && token.len() >= 2 {
