@@ -453,6 +453,7 @@ fn bare_repository_is_classified_truthfully_not_as_missing() {
 
 /// A broken symlink in the auto-discovered root must not silently vanish
 /// from the snapshot.
+#[cfg(unix)]
 #[test]
 fn broken_symlink_in_auto_discovery_is_visible_not_hidden() {
     let root = common::TempDir::new("symlink-root");
@@ -504,6 +505,7 @@ fn broken_symlink_in_auto_discovery_is_visible_not_hidden() {
 /// for a fast (sub-second) proof of the underlying mechanism using a
 /// generic `sleep` instead of a real git hang, if a quick sanity check is
 /// what's needed instead.
+#[cfg(unix)]
 #[test]
 fn timed_out_git_probe_gives_failed_not_a_hang() {
     let repo = common::TempDir::new("hanging-config");

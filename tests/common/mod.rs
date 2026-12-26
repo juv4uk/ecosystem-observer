@@ -126,6 +126,7 @@ pub fn worktree_add(repo: &Path, worktree_path: &Path, branch: &str) {
 /// git/POSIX mechanisms — no custom scripts, no env/PATH overrides on
 /// the test process itself (which would risk interfering with other
 /// tests running in parallel in the same process).
+#[cfg(unix)]
 pub fn make_repo_with_hanging_config(dir: &Path) {
     init_repo(dir);
     let fifo = dir.join("hang.fifo");

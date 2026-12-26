@@ -1,3 +1,7 @@
+//! These tests exercise the Linux `/proc` observation contract; the
+//! production observer intentionally returns no process facts on other
+//! operating systems, so this integration-test crate is Linux-only.
+//!
 //! Slice 2 end-to-end regressions: real spawned OS processes plus real
 //! identity JSON files on disk, read through the public
 //! `discover_ecosystem` entry point — not unit-level mocks of the
@@ -5,6 +9,8 @@
 //! `#[cfg(test)]` module). `identity_base_dir` is always overridden to an
 //! isolated temp dir per test, never the real `$XDG_RUNTIME_DIR`, so
 //! these never race against each other or against a real agent's files.
+
+#![cfg(target_os = "linux")]
 
 // This binary only uses `common::TempDir` - the git-fixture helpers
 // (`git`/`init_repo`/`commit_all`/etc.) are exercised by

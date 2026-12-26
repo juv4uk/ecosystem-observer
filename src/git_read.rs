@@ -320,16 +320,31 @@ mod tests {
     use super::*;
 
     /// Proves the timeout mechanism itself: a process that outlives its
-    /// deadline is killed and reported as an error quickly, not blocked
-    /// on. Uses a generic `sleep`, not git — the git-specific timeout
-    /// regression (a real wedged `git` invocation, via a hanging
-    /// `include.path`) lives in `tests/discover_tests.rs` since it
-    /// exercises the full `scan_repository` path, at the cost of running
-    /// for real time (~20s) rather than a few hundred milliseconds.
+    /// deadline is killed and reported as an error quickly, not blocked on.
+    /// Uses a platform-native command instead of assuming a POSIX `sleep`.
+    fn sleeping_command() -> Command {
+        #[cfg(windows)]
+        {
+            let mut cmd = Command::new("powershell");
+            cmd.args([
+                "-NoProfile",
+                "-NonInteractive",
+                "-Command",
+                "Start-Sleep -Seconds 5",
+            ]);
+            cmd
+        }
+        #[cfg(not(windows))]
+        {
+            let mut cmd = Command::new("sleep");
+            cmd.arg("5");
+            cmd
+        }
+    }
+
     #[test]
     fn run_with_timeout_kills_a_hung_process_instead_of_blocking() {
-        let mut cmd = Command::new("sleep");
-        cmd.arg("5");
+        let cmd = sleeping_command();
         let started = Instant::now();
         let result = run_with_timeout(cmd, Duration::from_millis(200));
         let elapsed = started.elapsed();
@@ -343,10 +358,17 @@ mod tests {
 
     #[test]
     fn run_with_timeout_returns_normal_output_for_fast_commands() {
-        let mut cmd = Command::new("echo");
-        cmd.arg("hello");
+        // Git is required by this crate and available on both hosted
+        // Linux and Windows runners; unlike `echo`, it is not a shell
+        // builtin on Windows.
+        let mut cmd = Command::new("git");
+        cmd.arg("--version");
         let result = run_with_timeout(cmd, Duration::from_secs(5)).unwrap();
         assert!(result.status.success());
-        assert_eq!(String::from_utf8_lossy(&result.stdout).trim(), "hello");
+        assert!(
+            String::from_utf8_lossy(&result.stdout).starts_with("git version "),
+            "unexpected git version output: {:?}",
+            String::from_utf8_lossy(&result.stdout)
+        );
     }
 }
